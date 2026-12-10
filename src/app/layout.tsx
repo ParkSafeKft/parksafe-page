@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { GoogleTagManager } from '@next/third-parties/google';
+import { Analytics } from "@/components/Analytics";
 import { Providers } from "@/components/Providers";
 import { AuthRedirectHandler } from "@/components/AuthRedirectHandler";
 import { publicPageMetadata, siteUrl } from "@/lib/seo";
@@ -104,14 +104,6 @@ export default function RootLayout({
   return (
     <html lang="hu">
       <body className={`${inter.variable} antialiased`}>
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-PN6H8XM3"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
         <Providers>
           <AuthRedirectHandler />
           {children}
@@ -122,7 +114,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        <GoogleTagManager gtmId="GTM-PN6H8XM3" />
+        <Analytics />
       </body>
     </html>
   );

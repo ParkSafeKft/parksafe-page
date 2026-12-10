@@ -495,12 +495,12 @@ export default function PrivacyPage() {
                                 {(isEn ? [
                                     { label: "Session cookies", desc: "Maintaining login state, ensuring secure operation." },
                                     { label: "Preference cookies", desc: "Storing language setting, theme (light/dark mode), and other preferences." },
-                                    { label: "Performance and analytics cookies", desc: "Generating anonymous statistics to improve the service." },
+                                    { label: "Cookieless website analytics (PostHog)", desc: "On parksafe.hu we measure page views and clicks on the App Store / Google Play buttons with PostHog (EU cloud, via our own proxy p.parksafe.hu). This uses no cookies, no localStorage and no persistent identifier, so visits cannot be linked across sessions or devices. No session recording, no advertising profiles, no tracking on login, profile, admin or password-reset pages. Legal basis: legitimate interest (GDPR Art. 6(1)(f)), to understand and improve the website. We honour the browser's Do Not Track signal, and you can object at any time (Art. 21) at info@parksafe.hu." },
                                     { label: "Error tracking tools", desc: "Detecting application crashes and errors." },
                                 ] : [
                                     { label: "Munkamenet-sütik", desc: "A bejelentkezési állapot fenntartására, biztonságos működésre." },
                                     { label: "Beállítási sütik", desc: "Nyelvi beállítás, téma (világos/sötét mód), egyéb preferenciák tárolása." },
-                                    { label: "Teljesítmény- és analitikai sütik", desc: "A szolgáltatás fejlesztése érdekében anonim statisztikák készítése." },
+                                    { label: "Cookie nélküli webes analitika (PostHog)", desc: "A parksafe.hu oldalon a PostHoggal (EU felhő, saját p.parksafe.hu proxyn keresztül) az oldalmegtekintéseket és az App Store / Google Play gombok kattintásait mérjük. Ehhez nem használunk sütit, localStorage-ot vagy tartós azonosítót, ezért a látogatások sem munkamenetek, sem eszközök között nem kapcsolhatók össze. Nincs munkamenet-rögzítés, hirdetési profilozás, és a belépési, profil, admin és jelszó-visszaállító oldalakon nem mérünk. Jogalap: jogos érdek (GDPR 6. cikk (1) f)), a weboldal megismerése és fejlesztése. Tiszteletben tartjuk a böngésző Do Not Track jelzését, és bármikor tiltakozhatsz (21. cikk) az info@parksafe.hu címen." },
                                     { label: "Hibakövetési eszközök", desc: "Alkalmazás összeomlások, hibák feltárása." },
                                 ]).map((item, idx) => (
                                     <div key={idx} className="flex items-start gap-3 bg-zinc-50 p-4 rounded-lg border border-zinc-100">
@@ -511,8 +511,8 @@ export default function PrivacyPage() {
                             </div>
                             <p className="text-zinc-600 mt-4 leading-relaxed">
                                 {isEn
-                                    ? <>Where required by law, we will seek <strong className="text-zinc-900">separate consent</strong> for non-essential cookies and provide the ability to manage them.</>
-                                    : <>Ahol jogszabály előírja, a nem feltétlenül szükséges sütik alkalmazásához <strong className="text-zinc-900"> külön hozzájárulást kérünk</strong>, és lehetőséget biztosítunk azok kezelésére.</>
+                                    ? <>The website analytics above set no cookies and store nothing on your device. If we ever add <strong className="text-zinc-900">non-essential cookies or similar storage</strong>, we will ask for your separate prior consent first and let you manage it.</>
+                                    : <>A fenti webes analitika nem helyez el sütit, és nem tárol semmit az eszközödön. Ha valaha <strong className="text-zinc-900">nem feltétlenül szükséges sütit vagy hasonló tárolást</strong> vezetünk be, azelőtt külön, előzetes hozzájárulást kérünk, és lehetőséget adunk a kezelésére.</>
                                 }
                             </p>
                         </section>
@@ -574,12 +574,12 @@ export default function PrivacyPage() {
                                     { label: "Infrastructure & database", desc: "e.g. Supabase (authentication, database), hosting providers." },
                                     { label: "Maps & geolocation", desc: "e.g. MapLibre, OpenStreetMap data providers, Google Maps." },
                                     { label: "Payment providers", desc: "For processing voluntary support payments." },
-                                    { label: "Analytics & error tracking", desc: "For analysing application performance and errors." },
+                                    { label: "Analytics & error tracking", desc: "PostHog (EU cloud) for application and website usage statistics and error analysis; Google AdMob / UMP for advertising consent." },
                                 ] : [
                                     { label: "Infrastruktúra és adatbázis", desc: "pl. Supabase (hitelesítés, adatbázis), tárhelyszolgáltatók." },
                                     { label: "Térkép- és helymeghatározás", desc: "pl. MapLibre, OpenStreetMap adatszolgáltatók, Google Maps." },
                                     { label: "Fizetési szolgáltatók", desc: "Önkéntes támogatások feldolgozására." },
-                                    { label: "Analitikai és hibakövető", desc: "Alkalmazás teljesítményének és hibáinak elemzésére." },
+                                    { label: "Analitikai és hibakövető", desc: "PostHog (EU felhő) az alkalmazás és a weboldal használati statisztikáihoz és hibaelemzéshez; Google AdMob / UMP a hirdetési hozzájáruláshoz." },
                                 ]).map((item, idx) => (
                                     <div key={idx} className="flex items-start gap-3 bg-zinc-50 p-4 rounded-lg border border-zinc-100">
                                         <span className="bg-zinc-200 text-zinc-700 text-xs font-bold px-2 py-1 rounded mt-0.5 shrink-0 whitespace-nowrap">{item.label}</span>
@@ -621,14 +621,14 @@ export default function PrivacyPage() {
                                     { label: "CUSTOMER SERVICE", desc: "As long as necessary to handle complaints and requests." },
                                     { label: "RIDE DATA", desc: "Until the user account exists; automatically deleted on account deletion (CASCADE). Individual rides may be manually deleted at any time." },
                                     { label: "COMMUNITY CONTENT", desc: "As long as necessary for the service; you may request removal of certain content." },
-                                    { label: "ANALYTICS", desc: "Typically in anonymised form, may be retained long-term." },
+                                    { label: "ANALYTICS", desc: "Analytics events are retained for up to 12 months." },
                                 ] : [
                                     { label: "FIÓK", desc: "A fiók fennállásáig; fiók törlésekor ésszerű határidőn belül anonimizálásra vagy törlésre kerülnek." },
                                     { label: "TRANZAKCIÓK", desc: "Jogszabályban meghatározott ideig (pl. számviteli előírások)." },
                                     { label: "ÜGYFÉLSZOLGÁLAT", desc: "A szükséges ideig, hogy a panaszok, kérelmek kezelését biztosítsuk." },
                                     { label: "TÚRAADATOK", desc: "A felhasználói fiók fennállásáig; fiók törlésekor automatikusan törlődnek (CASCADE). Az egyes túrák manuálisan is törölhetők bármikor." },
                                     { label: "KÖZÖSSÉGI TARTALOM", desc: "A szolgáltatás működése szempontjából szükséges ideig; kérheti egyes tartalmak eltávolítását." },
-                                    { label: "ANALITIKA", desc: "Jellemzően anonimizált formában, hosszabb távon is megőrizhetők." },
+                                    { label: "ANALITIKA", desc: "Az analitikai eseményeket legfeljebb 12 hónapig őrizzük meg." },
                                 ]).map((item, idx) => (
                                     <li key={idx} className="flex items-start gap-3 bg-zinc-50 p-3 rounded-lg border border-zinc-100 list-none">
                                         <span className="bg-zinc-200 text-zinc-700 text-xs font-bold px-2 py-1 rounded mt-0.5 shrink-0">{item.label}</span>
